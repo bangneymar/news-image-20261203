@@ -259,6 +259,14 @@ def pic_ballot(cv, x, y, s, c):
     cv.line(x + 30 * s, y + 40 * s, x + 42 * s, y + 37 * s, c, 2 * s)
 
 
+def pic_cricket(cv, x, y, s, c):
+    # cricket bat and ball
+    cv.line(x + 12 * s, y + 36 * s, x + 24 * s, y + 10 * s, c, 5 * s)
+    cv.line(x + 24 * s, y + 10 * s, x + 28 * s, y + 4 * s, c, 3 * s)
+    cv.circle(x + 36 * s, y + 8 * s, 4 * s, RED)
+    cv.hline(x + 2 * s, y + 38 * s, 40 * s, c, 2 * s)
+
+
 def pic_chess(cv, x, y, s, c):
     # 4x4 board with a pawn on it
     for r in range(4):
@@ -313,7 +321,7 @@ def build():
     n_lead = len(wrap(lead_head, lw - 190 - 28, 4))
     draw_wrapped(cv, lx + 190, ly + 44, lead_head, 4, INK, lw - 190 - 28, lh=36)
     draw_wrapped(cv, lx + 190, ly + 44 + n_lead * 36 + 8,
-                 "KIM JONG UN ENDS THREE DAYS IN BEIJING AFTER TALKS "
+                 "KIM JONG UN ENDS THREE-DAY VISIT TO CHINA AFTER TALKS "
                  "WITH XI JINPING AND A STOP IN TIANJIN.",
                  2, INK, lw - 190 - 28, lh=17)
     draw_text(cv, lx + 190, ly + lh - 28, "REUTERS / KCNA - 3 DEC", 2, GREY)
@@ -322,24 +330,24 @@ def build():
     gy, ph, gap = 446, 164, 16
     cw = (W - 56 - gap) // 2
     panel(cv, 28, gy, cw, ph,
-          "24 KILLED IN RUSSIAN STRIKES ACROSS UKRAINE",
+          "25 KILLED IN RUSSIAN STRIKES ACROSS UKRAINE",
           "GERMAN EMBASSY IN KYIV DAMAGED IN DRONE STRIKES.",
           "BBC - 3 DEC", pic_embassy)
     panel(cv, 28 + cw + gap, gy, cw, ph,
           "SENATE PASSES EPSTEIN FILES BILL",
-          "BILL GOES TO TRUMP AFTER A UNANIMOUS SENATE VOTE.",
+          "BILL GOES TO TRUMP AFTER UNANIMOUS CONSENT.",
           "AP - 3 DEC", pic_capitol)
     panel(cv, 28, gy + ph + gap, cw, ph,
           "NOVEMBER FIRST MONTH OVER 2C ABOVE PRE-INDUSTRIAL",
           "HOTTEST MONTH ON RECORD AT 2.05C ABOVE PRE-INDUSTRIAL.",
           "COPERNICUS - 3 DEC", pic_thermo)
     panel(cv, 28 + cw + gap, gy + ph + gap, cw, ph,
-          "PNG REJECTS BOUGAINVILLE INDEPENDENCE",
-          "PARLIAMENT VOTES 81-25 AGAINST THE 2019 REFERENDUM.",
-          "REUTERS - 3 DEC", pic_ballot)
+          "INDIA-NZ TEST DRAWN, SERIES ENDS 0-0",
+          "KL RAHUL IS PLAYER OF THE SERIES.",
+          "TIMES OF INDIA - 3 DEC", pic_cricket)
     panel(cv, 28, gy + 2 * (ph + gap), W - 56, ph,
           "GUKESH DRAWS GAME 7, TRAILS SINDAROV",
-          "THE WORLD CHESS CHAMPIONSHIP STAYS WITH THE CHALLENGER AFTER SEVEN GAMES.",
+          "SINDAROV KEEPS A TWO-POINT LEAD AFTER SEVEN GAMES.",
           "INDIA TODAY - 3 DEC", pic_chess)
 
     # footer
